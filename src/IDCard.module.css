@@ -1,0 +1,120 @@
+/* IDCard.module.css */
+:root {
+  --card-blue: #1a2b4a; /* Deep Navy Blue */
+  --card-silver-top: #e8e8e8;
+  --card-silver-mid: #ffffff;
+  --card-silver-bottom: #b0b0b0;
+  --card-text: #1a2b4a;
+}
+
+.cardContainer {
+  width: 320px;
+  height: 500px;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  font-family: Arial, sans-serif;
+  background: var(--card-silver-top); /* Fallback color */
+}
+
+/* --- Layer 1: The drawing layer --- */
+.backgroundSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Sits behind the content */
+}
+
+/* --- Layer 2: The content layer --- */
+.contentLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2; /* Sits on top of the SVG */
+  pointer-events: none;
+}
+
+/* Header Content */
+.header {
+  text-align: center;
+  padding-top: 30px;
+  color: white;
+}
+
+.logoText {
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.logoSubtext {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 5px;
+  opacity: 0.8;
+}
+
+/* Photo Section */
+.photoContainer {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 6px solid white; /* The thick white border */
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  background-color: #ddd;
+}
+
+.profileImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text Details Section */
+.detailsSection {
+  position: absolute;
+  top: 300px; /* Positioned below the photo */
+  width: 100%;
+  text-align: center;
+  color: var(--card-text);
+  padding: 0 20px;
+}
+
+.detailRow {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.label {
+  font-weight: 600;
+  color: #555;
+  margin-right: 5px;
+}
+
+.value {
+  font-weight: 800;
+}
+
+/* Footer Section */
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background-color: var(--card-blue);
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 14px;
+}
