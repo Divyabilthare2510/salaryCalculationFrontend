@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, Mail, Briefcase, Building2, Plus, ArrowLeft, X, Save, Clock, Calendar, Edit } from 'lucide-react';
+import { User, Mail, Briefcase, Building2, Plus, ArrowLeft, X, Save, Clock, Calendar, Edit, Trash } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import axiosInstance from '../networking/axiosconfig';
 import Navbar from './Navbar';
@@ -164,19 +164,12 @@ const ManageEmployees = () => {
 
     useEffect(() => {
         fetchEmployees();
-        fetchDesignations(); // Fetch on component mount
-        fetchDepartments();  // Fetch on component mount
-        fetchRfidList();     // Fetch on component mount
+        fetchDesignations();
+        fetchDepartments();
+        fetchRfidList();
     }, []);
 
-    // Remove this useEffect since we're fetching on mount
-    // useEffect(() => {
-    //     // Fetch master data when modal opens
-    //     if (showAddModal) {
-    //         fetchDesignations();
-    //         fetchDepartments();
-    //     }
-    // }, [showAddModal]);
+
 
     const handleAddEmployee = () => {
         setShowAddModal(true);
@@ -340,6 +333,28 @@ const ManageEmployees = () => {
             setShowConfirmModal(false);
             setPendingEmployee(null);
             setPendingStatus(null);
+        } catch (err) {
+            console.error('Error updating employee status:', err);
+            setShowConfirmModal(false);
+            setPendingEmployee(null);
+            setPendingStatus(null);
+        }
+    };
+
+
+    const handleConfirmWebChakingStatusChange = async () => {
+        if (!pendingEmployee) return;
+
+        try {
+            await axiosInstance.put(`/api/users/users/web_status/${pendingEmployee.id}`, {
+                web_status: pendingStatus ? 0 : 1
+            });
+            // Refresh employee list
+            fetchEmployees();
+            setShowConfirmModal(false);
+            setPendingEmployee(null);
+            setPendingStatus(null);
+              await fetchEmployees();
         } catch (err) {
             console.error('Error updating employee status:', err);
             setShowConfirmModal(false);
@@ -543,6 +558,42 @@ const ManageEmployees = () => {
         }
     };
 
+    const handleDeleteRfid = async () => {
+        if (!selectedEmployeeId) return;
+
+        const confirmDelete = window.confirm(
+            "Are you sure you want to remove this RFID?"
+        );
+
+        if (!confirmDelete) return;
+
+        try {
+            setSaving(true);
+
+            const token = localStorage.getItem("token");
+
+            await axiosInstance.delete(`/api/rfid/${selectedEmployeeId}`, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
+
+            // ✅ Clear RFID locally
+            setProfileData(prev => ({
+                ...prev,
+                rfid_serial_number: ""
+            }));
+
+            alert("RFID removed successfully");
+
+        } catch (err) {
+            console.error("RFID delete error", err);
+            alert(err.response?.data?.message || "Failed to remove RFID");
+        } finally {
+            setSaving(false);
+        }
+    };
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
             <Navbar />
@@ -702,6 +753,27 @@ const ManageEmployees = () => {
                                                             {emp.isActive ? 'Active' : 'Inactive'}
                                                         </span>
                                                     </label>
+
+                                                    <label className="relative inline-flex items-center cursor-pointer">
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={Boolean(emp.web_status)}
+                                                            onClick={(e) => {
+                                                                e.preventDefault(); // stop auto toggle
+                                                                setPendingEmployee(emp);
+                                                                setPendingStatus(emp.web_status === 1 ? 0 : 1); // correct next status
+                                                                setShowConfirmModal(true);
+                                                            }}
+                                                            className="sr-only peer"
+                                                            readOnly
+                                                        />
+
+                                  <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                                                        <span className="ml-2 text-xs font-medium text-gray-600">
+                                                            {emp.web_status === 1 ? 'WebStatusActive' : 'WebStatusInactive'}
+                                                        </span>
+                                                    </label>
+
                                                 </div>
                                             </td>
                                         </tr>
@@ -1136,6 +1208,55 @@ const ManageEmployees = () => {
                 </div>
             )}
 
+
+            {/* Confirmation Modal - Keep as is */}
+            {showConfirmModal && pendingEmployee && (
+                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full">
+                        {/* Modal Header */}
+                        <div className="bg-gradient-to-r from-blue-600 to-indigo-800 text-white p-6 rounded-t-2xl">
+                            <h2 className="text-xl font-bold flex items-center gap-3">
+                                Confirm Status Change
+                            </h2>
+                        </div>
+
+                        {/* Modal Body */}
+                        <div className="p-6">
+                            <p className="text-gray-700 mb-4">
+                                Are you sure you want to <span className="font-semibold text-blue-600">
+                                    {pendingStatus ? 'WebStatusaActivate' : 'WebStatusDeactivate'}
+                                </span> the employee <span className="font-semibold">{pendingEmployee.name}</span>?
+                            </p>
+                            <p className="text-sm text-gray-500">
+                                {pendingStatus
+                                    ? 'The employee will be able to access the system.'
+                                    : 'The employee will not be able to access the system.'}
+                            </p>
+                        </div>
+
+                        {/* Modal Actions */}
+                        <div className="flex justify-end gap-3 p-6 border-t border-gray-200">
+                            <button
+                                onClick={() => {
+                                 setShowConfirmModal(false);
+                                    setPendingEmployee(null);
+                                    setPendingStatus(null);
+                                }}
+                                className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={handleConfirmWebChakingStatusChange}
+                                className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                            >
+                                Confirm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             {/* Add CL/PL Modal - Keep as is */}
             {showCLPLModal && clplEmployee && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
@@ -1316,13 +1437,20 @@ const ManageEmployees = () => {
                                 <InputField label="Blood Group" value={profileData.blood_group} disabled />
 
                                 {/* Editable Fields */}
-                                <div>
+                                {/* <div>
                                     <label className="block text-sm font-semibold text-gray-700 mb-2">
                                         RFID Serial Number
                                     </label>
+
                                     <select
-                                        className="w-full mt-1 border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                        className={`w-full mt-1 border border-gray-300 rounded-lg px-3 py-2 
+        focus:ring-2 focus:ring-blue-500 focus:border-transparent
+        ${profileData.rfid_serial_number ? "bg-gray-100 cursor-not-allowed" : ""}`}
+
                                         value={profileData.rfid_serial_number || ""}
+
+                                        disabled={!!profileData.rfid_serial_number} 
+
                                         onChange={(e) =>
                                             setProfileData({
                                                 ...profileData,
@@ -1330,13 +1458,66 @@ const ManageEmployees = () => {
                                             })
                                         }
                                     >
-                                        <option value="">Select RFID</option>
+                                        <option value="">
+                                            {profileData.rfid_serial_number
+                                                ? profileData.rfid_serial_number
+                                                : "Select RFID"}
+                                        </option>
+
                                         {rfidList.map((r) => (
                                             <option key={r.id} value={r.rfid_serial_number}>
                                                 {r.rfid_serial_number}
                                             </option>
                                         ))}
                                     </select>
+
+
+                                </div> */}
+
+                                <div className="relative">
+                                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                        RFID Serial Number
+                                    </label>
+
+                                    <select
+                                        className={`w-full mt-1 border border-gray-300 rounded-lg px-3 py-2 pr-10
+        focus:ring-2 focus:ring-blue-500 focus:border-transparent
+        ${profileData.rfid_serial_number ? "bg-gray-100 cursor-not-allowed" : ""}`}
+
+                                        value={profileData.rfid_serial_number || ""}
+                                        disabled={!!profileData.rfid_serial_number}
+
+                                        onChange={(e) =>
+                                            setProfileData({
+                                                ...profileData,
+                                                rfid_serial_number: e.target.value
+                                            })
+                                        }
+                                    >
+                                        <option value="">
+                                            {profileData.rfid_serial_number
+                                                ? profileData.rfid_serial_number
+                                                : "Select RFID"}
+                                        </option>
+
+                                        {rfidList.map((r) => (
+                                            <option key={r.id} value={r.rfid_serial_number}>
+                                                {r.rfid_serial_number}
+                                            </option>
+                                        ))}
+                                    </select>
+
+                                    {/* 🗑️ DELETE ICON */}
+                                    {profileData.rfid_serial_number && (
+                                        <button
+                                            type="button"
+                                            onClick={handleDeleteRfid}
+                                            className="absolute right-3 top-10 text-red-600 hover:text-red-800"
+                                            title="Remove RFID"
+                                        >
+                                            <Trash size={20} />
+                                        </button>
+                                    )}
                                 </div>
 
                                 <div>

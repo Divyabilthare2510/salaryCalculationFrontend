@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 
 import './App.css';
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "./components/home";
+import Calendar from "./components/calendar";
 import Dashboard from "./components/dashboard";
 import Login from "./components/login";
 import ManageEmployees from "./components/ManageEmployees";
@@ -15,6 +15,11 @@ import EmployeeView from "./components/EmployeeView";
 import LeaveAddScreen from "./components/LeaveAddScreen";
 import EmployeeLeave from "./components/EmployeeLeave";
 import MyProfile from "./components/MyProfile";
+import WebChecking from "./components/webChecking";
+import LeaveType from "./components/LeaveTypeList";
+import Department from "./components/DepartmentList";
+import DesignationList from "./components/DesignationList";
+import GenralSetting from "./components/genralSetting";
 
 export default function App() {
   return (
@@ -35,14 +40,56 @@ export default function App() {
           />
           {/* Protected routes - home */}
           <Route
-            path="/home"
+            path="/calendar"
             element={
               <ProtectedRoute allowedRoles={[1, 2]}>
-                <Home />
+                <Calendar />
               </ProtectedRoute>
             }
           />
 
+               <Route
+            path="/master/leave"
+            element={
+              <ProtectedRoute allowedRoles={[1, 2]}>
+                <LeaveType />
+              </ProtectedRoute>
+            }
+          />
+                      <Route
+            path="/department"
+            element={
+              <ProtectedRoute allowedRoles={[1, 2]}>
+                <Department />
+              </ProtectedRoute>
+            }
+          />
+
+                               <Route
+            path="/designation"
+            element={
+              <ProtectedRoute allowedRoles={[1, 2]}>
+                <DesignationList />
+              </ProtectedRoute>
+            }
+          />
+                                <Route
+            path="/genralSetting"
+            element={
+              <ProtectedRoute allowedRoles={[1, 2]}>
+                <GenralSetting />
+              </ProtectedRoute>
+            }
+          />
+
+  <Route
+            path="/Web-Checking"
+            element={
+              <ProtectedRoute allowedRoles={[1, 2, 3]}>
+                <WebChecking />
+              </ProtectedRoute>
+            }
+          />
           {/* Employee View - Only for Employees (Role 3) */}
           <Route
             path="/employee-attendance"
@@ -100,6 +147,8 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+
+          
           <Route
             path="/employee/leave/add"
             element={

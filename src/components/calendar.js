@@ -2636,18 +2636,18 @@ const SalaryCalculationSystem = () => {
       <Navbar />
       <div className="p-6">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-white rounded-xl shadow-lg p-6 mb-6 border border-gray-100">
-            <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-4">
-              <Calendar className="text-blue-600" size={20} />
+          <div className="rounded-xl shadow-2xl border border-gray-100 p-6 mb-6 bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 text-white ">
+            <label className="flex items-center gap-2 text-base font-semibold  mb-4">
+              <Calendar className="" size={20} />
               <span>Select Month & Year</span>
             </label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-gray-500 mb-2">Month</label>
+                <label className="block text-sm  mb-2">Month</label>
                 <select
                   value={selectedMonth}
                   onChange={(e) => setSelectedMonth(e.target.value)}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white hover:border-gray-300 cursor-pointer"
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all  cursor-pointer text-black"
                 >
                   {financialYearMonths.map((month) => (
                     <option key={month} value={month}>{month}</option>
@@ -2655,11 +2655,11 @@ const SalaryCalculationSystem = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-gray-500 mb-2">Year</label>
+                <label className="block text-sm mb-2">Year</label>
                 <select
                   value={selectedYear}
                   onChange={(e) => setSelectedYear(parseInt(e.target.value, 10))}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white hover:border-gray-300 cursor-pointer"
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all hover:border-gray-300 cursor-pointer text-black"
                 >
                   {availableYears.map((yearOption) => (
                     <option key={yearOption} value={yearOption}>

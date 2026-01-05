@@ -108,14 +108,14 @@ const HistoryLeaveList = () => {
             <div className="p-6">
                 <div className="max-w-7xl mx-auto">
                     {/* Header */}
-                    <div className="bg-white rounded-2xl shadow-xl p-6 mb-6">
+                    <div className="bg-white rounded-2xl shadow-xl p-6  bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 text-white">
                         <div className="flex items-center justify-between">
                             <div>
-                                <h1 className="text-3xl font-bold text-gray-800 flex items-center gap-3">
-                                    <HistoryIcon className="text-blue-600" size={36} />
+                                <h1 className="text-3xl font-bold  flex items-center gap-3">
+                                    <HistoryIcon className="" size={36} />
                                     Leave History
                                 </h1>
-                                <p className="text-gray-600 mt-2">View all processed leave requests</p>
+                                <p className=" mt-2">View all processed leave requests</p>
                             </div>
                             <div className="bg-blue-100 px-4 py-2 rounded-lg">
                                 <p className="text-sm text-blue-700 font-semibold">
