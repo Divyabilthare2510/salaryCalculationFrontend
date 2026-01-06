@@ -88,7 +88,7 @@ export default function AttendanceScreen() {
                 setRole(decodedToken.role);
                 setUserId(storedUserId);
                 setEmployeeFilter([storedUserId]);
-                 setWebStatus(Number(decodedToken.webStatus));
+                setWebStatus(Number(decodedToken.webStatus));
             } catch (error) {
                 console.error("Error decoding token:", error);
             }
@@ -357,7 +357,6 @@ export default function AttendanceScreen() {
                             </div>
                         </div>
 
-
                         {/* Right side — Dropdowns and Filters */}
                         <div className="flex flex-wrap items-center gap-4">
                             {role !== 3 ? (
@@ -417,7 +416,266 @@ export default function AttendanceScreen() {
                         </div>
                     )}
 
+                    {/* TABLE CONTAINER */}
                     <div className="min-h-screen flex flex-col">
+                        <div className="flex-1 overflow-hidden">
+                            <div className="w-full bg-white shadow-md rounded-lg overflow-hidden">
+
+                                {/* Selected Date Range */}
+                                {dateRangeLabel && activeView === "list" && (
+                                    <div className="px-4 py-3 text-lg font-medium text-gray-900 bg-gray-50 border-b">
+                                        Selected Date Range: {dateRangeLabel}
+                                    </div>
+                                )}
+
+                                {activeView === "list" && (
+                                    <div className="w-full overflow-hidden">
+                                        <table className="w-full table-fixed bg-white rounded-xl mt-3">
+
+                                            {/* TABLE HEAD */}
+                                            <thead className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 text-white">
+                                                <tr>
+                                                    <th className="px-3 py-3 text-sm text-left font-semibold w-[50px] text-white">
+                                                        S.No
+                                                    </th>
+
+                                                    <th
+                                                        className="px-3 py-3 text-sm text-left font-semibold cursor-pointer text-white"
+                                                        onClick={handleSort}
+                                                    >
+                                                        Name {sortConfig.direction === "asc" ? "▲" : "▼"}
+                                                    </th>
+
+                                                    <th className="px-3 py-3 text-sm text-left font-semibold whitespace-nowrap text-white">
+                                                        Date
+                                                    </th>
+
+                                                    <th className="px-3 py-3 text-sm text-left font-semibold whitespace-nowrap text-white">
+                                                        Check-In
+                                                    </th>
+
+                                                    <th className="px-3 py-3 text-sm text-left font-semibold whitespace-nowrap text-white">
+                                                        Check-Out
+                                                    </th>
+
+                                                    <th className="px-3 py-3 text-sm text-left font-semibold text-white">
+                                                        Office
+                                                    </th>
+
+                                                    <th className="px-3 py-3 text-sm text-left font-semibold text-white">
+                                                        Working
+                                                    </th>
+
+                                                    <th className="px-3 py-3 text-sm text-left font-semibold text-white">
+                                                        Break
+                                                    </th>
+
+                                                    <th className="px-3 py-3 text-sm text-left font-semibold text-white">
+                                                        Productive
+                                                    </th>
+
+                                                    <th className="px-3 py-3 text-sm text-left font-semibold text-white">
+                                                        Status
+                                                    </th>
+                                                </tr>
+                                            </thead>
+
+                                            {/* TABLE BODY */}
+                                            <tbody className="divide-y divide-gray-200">
+                                                {loading ? (
+                                                    <tr>
+                                                        <td colSpan={10} className="py-12 text-center">
+                                                            <Spinner size={30} loading />
+                                                        </td>
+                                                    </tr>
+                                                ) : currentAttendanceData.length > 0 ? (
+                                                    currentAttendanceData.map((record, index) => (
+                                                        <tr
+                                                            key={`${record.employeeId}-${record.date}-${index}`}
+                                                            className="hover:bg-gray-50 transition"
+                                                        >
+                                                            <td className="px-3 py-3 text-center text-sm">
+                                                                {indexOfFirstItem + index + 1}
+                                                            </td>
+                                                             <td className=" py-3 font-inter text-sm whitespace-nowrap">
+                                                                <div className="flex items-center space-x-3">
+                                                                    <div
+                                                                        className="cursor-pointer flex-shrink-0"
+                                                                        onClick={() => handleImageClick(record.employeeProfile)}
+                                                                    >
+                                                                        <ProfileAvatar
+                                                                            url={record.employeeProfile}
+                                                                            name={record.employeeName}
+                                                                            className="h-8 w-8 md:h-9 md:w-9"
+                                                                        />
+                                                                    </div>
+                                                                    <div className="min-w-0 flex-1">
+                                                                        <span className="font-medium  truncate block">
+                                                                            {record.employeeName}
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+
+                                    
+                                                            {/* DATE */}
+                                                            <td className="px-3 py-3 text-sm whitespace-nowrap">
+                                                                {record.date
+                                                                    ? new Date(record.date).toLocaleDateString("en-GB", {
+                                                                        day: "2-digit",
+                                                                        month: "short",
+                                                                        year: "numeric",
+                                                                    })
+                                                                    : "-"}
+                                                            </td>
+
+                                                            {/* CHECK-IN */}
+                                                            <td className="px-3 py-3 text-sm whitespace-nowrap">
+                                                                {record.check_in_time
+                                                                    ? new Date(record.check_in_time * 1000).toLocaleTimeString([], {
+                                                                        hour: "2-digit",
+                                                                        minute: "2-digit",
+                                                                        hour12: true,
+                                                                    })
+                                                                    : "-"}
+                                                            </td>
+
+                                                            {/* CHECK-OUT */}
+                                                            <td className="px-3 py-3 text-sm whitespace-nowrap">
+                                                                {record.check_out_time &&
+                                                                    record.check_out_time !== record.check_in_time
+                                                                    ? new Date(record.check_out_time * 1000).toLocaleTimeString([], {
+                                                                        hour: "2-digit",
+                                                                        minute: "2-digit",
+                                                                        hour12: true,
+                                                                    })
+                                                                    : "-"}
+                                                            </td>
+
+                                                            <td className="px-3 py-3 text-sm">9:00 hr</td>
+                                                            <td className="px-3 py-3 text-sm">8:00 hr</td>
+                                                            <td className="px-3 py-3 text-sm">1:00 hr</td>
+
+                                                            <td className="px-3 py-3 text-sm">
+                                                                {record.total_working_hours
+                                                                    ? formatWorkingHours(record.total_working_hours)
+                                                                    : "0 min"}
+                                                            </td>
+
+                                                            {/* STATUS */}
+                                                            <td className="px-4 py-3 font-inter text-sm whitespace-nowrap">
+                                                                {(() => {
+                                                                    const statusMap = {
+                                                                        1: { text: "Present", color: "bg-green-100 text-green-800 border border-green-200" },
+                                                                        2: { text: "Absent", color: "bg-red-100 text-red-800 border border-red-200" },
+                                                                        3: { text: "Holiday", color: "bg-blue-100 text-blue-800 border border-blue-200" },
+                                                                        4: { text: "Leave", color: "bg-purple-100 text-purple-800 border border-purple-200" },
+                                                                        5: { text: "Holiday But Present", color: "" },
+                                                                        6: { text: "Leave But Present", color: "" },
+                                                                        7: { text: "Weekend", color: "bg-yellow-100 text-yellow-800 border border-yellow-200" },
+                                                                        8: { text: "Weekend But Present", color: "" },
+                                                                    };
+
+                                                                    const lateStatusMap = {
+                                                                        0: { text: "On Time", color: "bg-green-100 text-green-800 border border-green-200" },
+                                                                        1: { text: "Late", color: "bg-orange-100 text-orange-800 border border-orange-200" },
+                                                                        2: { text: "Half Day", color: "bg-amber-100 text-amber-800 border border-amber-200" },
+                                                                    };
+
+                                                                    const renderBadges = () => {
+                                                                        switch (record.status) {
+                                                                            case 5:
+                                                                                return (
+                                                                                    <div className="flex flex-col gap-1">
+                                                                                        <span className="inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 border border-blue-200">
+                                                                                            Holiday
+                                                                                        </span>
+                                                                                        <span className="inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+                                                                                            Present
+                                                                                        </span>
+                                                                                    </div>
+                                                                                );
+                                                                            case 6:
+                                                                                return (
+                                                                                    <div className="flex flex-col gap-1">
+                                                                                        <span className="inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium bg-purple-100 text-purple-800 border border-purple-200">
+                                                                                            Leave
+                                                                                        </span>
+                                                                                        <span className="inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+                                                                                            Present
+                                                                                        </span>
+                                                                                    </div>
+                                                                                );
+                                                                            case 8:
+                                                                                return (
+                                                                                    <div className="flex flex-col gap-1">
+                                                                                        <span className="inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 border border-yellow-200">
+                                                                                            Weekend
+                                                                                        </span>
+                                                                                        <span className="inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+                                                                                            Present
+                                                                                        </span>
+                                                                                    </div>
+                                                                                );
+                                                                            default:
+                                                                                const { text, color } = statusMap[record.status] || {
+                                                                                    text: "Unknown",
+                                                                                    color: "bg-gray-100 text-gray-800 border border-gray-200",
+                                                                                };
+                                                                                return (
+                                                                                    <span className={`inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium ${color}`}>
+                                                                                        {text}
+                                                                                    </span>
+                                                                                );
+                                                                        }
+                                                                    };
+
+                                                                    const lateStatus = lateStatusMap[record.late_status] || {
+                                                                        text: "Unknown",
+                                                                        color: "bg-gray-100 text-gray-800 border border-gray-200",
+                                                                    };
+
+                                                                    return (
+                                                                        <div className="flex flex-col gap-1">
+                                                                            {renderBadges()}
+                                                                            <span className={`inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium ${lateStatus.color}`}>
+                                                                                {lateStatus.text}
+                                                                            </span>
+                                                                        </div>
+                                                                    );
+                                                                })()}
+                                                            </td>
+                                                        </tr>
+                                                    ))
+                                                ) : (
+                                                    <tr>
+                                                        <td colSpan={10} className="py-10 text-center text-gray-500">
+                                                            No attendance data found
+                                                        </td>
+                                                    </tr>
+                                                )}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* PAGINATION */}
+                        {activeView === "list" && totalItems > 0 && (
+                            <div className="w-full mt-6 bg-white rounded-lg shadow-sm p-4">
+                                <Pagination
+                                    totalItems={totalItems}
+                                    itemsPerPage={itemsPerPage}
+                                    currentPage={currentPage}
+                                    onPageChange={handlePageChange}
+                                />
+                            </div>
+                        )}
+                    </div>
+
+
+                    {/* <div className="min-h-screen flex flex-col">
                         <div className="flex-1 overflow-x-auto">
                             <div className="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
                                 {dateRangeLabel && activeView === "list" && (
@@ -665,7 +923,6 @@ export default function AttendanceScreen() {
                             </div>
                         </div>
 
-                        {/* Pagination - only show for list view */}
                         {activeView === "list" && totalItems > 0 && (
                             <div className="w-full mt-6 bg-white rounded-lg shadow-sm p-4">
                                 <Pagination
@@ -676,7 +933,11 @@ export default function AttendanceScreen() {
                                 />
                             </div>
                         )}
-                    </div>
+                    </div> */}
+
+
+
+
                 </div>
             </div>
 

@@ -7,17 +7,21 @@ import { IoIosAdd } from "react-icons/io";
 import LeaveTypepopup from "../component/LeaveTypepopup";
 import Navbar from './Navbar';
 import { CalendarDays, Plus } from 'lucide-react';
+import Pagination from '../component/Pagination';
 
 
 const LeaveTypeList = () => {
     const [leaveTypeList, setLeaveTypeList] = useState([]);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
+    const [filteredEmployees, setFilteredEmployees] = useState([]);
     const [isPopupVisible, setPopupVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
     const [showLeavepopup, setShowLeavepopup] = useState(false);
-
+    const [currentPage, setCurrentPage] = useState(1);
+    const itemsPerPage = 10;
     const leaveTypeUrl = `/api/leave/leave/type`;
+    const [searchTerm, setSearchTerm] = useState("");
 
     //  Fetch Department List
     useEffect(() => {
@@ -25,6 +29,7 @@ const LeaveTypeList = () => {
             .then((res) => {
                 if (res.data && Array.isArray(res.data.data)) {
                     setLeaveTypeList(res.data.data);
+                     setFilteredEmployees(res.data.data);
                 } else {
                     console.error('Invalid data format');
                 }
@@ -53,6 +58,18 @@ const LeaveTypeList = () => {
         }
     };
 
+        useEffect(() => {
+        const filtered = leaveTypeList.filter(element =>
+            element.name.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+        setFilteredEmployees(filtered);
+        setCurrentPage(1);
+    }, [searchTerm, leaveTypeList]);
+    //  Pagination Logic
+    const totalItems = filteredEmployees.length;
+    const indexOfLastItem = currentPage * itemsPerPage;
+    const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+    const currentLeaveTypeList = filteredEmployees.slice(indexOfFirstItem, indexOfLastItem);
 
     // handle Add buton
     const handleButtonClick = () => {
@@ -86,7 +103,6 @@ const LeaveTypeList = () => {
                 />
             )}
 
-            {/* // <div className="py-6 bg-gray-50 min-h-screen flex flex-col space-y-4"> */}
             <div className="max-w-7xl mx-auto p-6">
 
 
@@ -129,8 +145,8 @@ const LeaveTypeList = () => {
                                         <Spinner size={30} color="#3498db" loading={loading} />
                                     </td>
                                 </tr>
-                            ) : leaveTypeList.length > 0 ? (
-                                leaveTypeList.map((element, index) => (
+                            ) : currentLeaveTypeList.length > 0 ? (
+                                currentLeaveTypeList.map((element, index) => (
                                     <tr key={element.leave_type_id_PK} className="border-b hover:bg-gray-50 text-center">
                                         <td className="px-4 py-4 text-left text-sm font-inter">{index + 1}</td>
                                         <td className="px-4 py-4 text-left text-sm font-inter">{element.name}</td>
@@ -161,6 +177,16 @@ const LeaveTypeList = () => {
                     </table>
                 </div>
             </div>
+                <div className="max-w-7xl mx-auto">
+                            <div className="w-full bg-white rounded-2xl ">
+                                <Pagination
+                                    totalItems={totalItems}
+                                    itemsPerPage={itemsPerPage}
+                                    currentPage={currentPage}
+                                    onPageChange={setCurrentPage}
+                                />
+                            </div>
+                        </div>
         </div>
     );
 };
