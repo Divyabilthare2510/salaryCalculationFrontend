@@ -20,6 +20,7 @@ const DesignationList = () => {
     const [selectedId, setSelectedId] = useState(null);
     const [searchTerm, setSearchTerm] = useState("");
     const [showDesignationpopup, setShowDesignationpopup] = useState(false);
+    const [popupKey, setPopupKey] = useState(0);
 
     const navigate = useNavigate();
 
@@ -84,15 +85,22 @@ const DesignationList = () => {
     // handle Add buton
     const handleButtonClick = () => {
         setSelectedId(null);
+           setPopupKey(prev => prev + 1);
         setShowDesignationpopup(true);
     }
 
-    // Handle Edit button
+
+
     const handleEditClick = (designation_id_PK) => {
+    setShowDesignationpopup(false);
+
+    setTimeout(() => {
         setSelectedId(designation_id_PK);
+        setPopupKey(prev => prev + 1);  // ⭐
         setShowDesignationpopup(true);
-        console.log("depratment id", designation_id_PK)
-    };
+    }, 0);
+};
+
     return (
           <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
                   <Navbar />
@@ -106,13 +114,19 @@ const DesignationList = () => {
                 onConfirm={handleConfirmDelete}
             />
 
-            {showDesignationpopup && (
-                <Designationpopup
-                    selectedId={selectedId}
-                    onClose={() => setShowDesignationpopup(false)}
+        
 
-                />
-            )}
+            {showDesignationpopup && (
+    <Designationpopup
+        key={popupKey}     
+        selectedId={selectedId}
+        onClose={() => {
+            setShowDesignationpopup(false);
+            setSelectedId(null);
+        }}
+    />
+)}
+
             {/* Designation List */}
            <div className="max-w-7xl mx-auto p-6">
         

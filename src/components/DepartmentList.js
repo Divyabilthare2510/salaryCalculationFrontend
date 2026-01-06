@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import ConfirmationPopup from '../component/ConfirmationPopup';
 import Spinner from "../component/Spinner";
 import axiosInstance from "../networking/axiosconfig.js";
@@ -8,18 +7,14 @@ import Navbar from './Navbar';
 import { Layers, Plus } from 'lucide-react';
 import Pagination from '../component/Pagination';
 
-
 const DepartmentList = () => {
     const [departmentList, setDepartmentList] = useState([]);
     const [filteredEmployees, setFilteredEmployees] = useState([]);
-
     const [loading, setLoading] = useState(true);
-    const navigate = useNavigate();
     const [isPopupVisible, setPopupVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
     const [showDepartmentPopup, setShowDepartmentPopup] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
-
     const departmentUrl = `/api/departments`;
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 15;
@@ -73,20 +68,26 @@ const DepartmentList = () => {
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
     const currentDesignationList = filteredEmployees.slice(indexOfFirstItem, indexOfLastItem);
-
+    const [popupKey, setPopupKey] = useState(0);
 
     // handle Add buton
     const handleButtonClick = () => {
         setSelectedId(null);
+        setPopupKey(prev => prev + 1);   // ⭐ force new popup
         setShowDepartmentPopup(true);
-    }
+    };
 
     // Handle Edit button
     const handleEditClick = (department_id_PK) => {
-        setSelectedId(department_id_PK);
-        setShowDepartmentPopup(true);
-        console.log("depratment id", department_id_PK)
+        setShowDepartmentPopup(false);
+
+        setTimeout(() => {
+            setSelectedId(department_id_PK);
+            setPopupKey(prev => prev + 1);
+            setShowDepartmentPopup(true);
+        }, 0);
     };
+
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
@@ -102,13 +103,17 @@ const DepartmentList = () => {
             />
             {showDepartmentPopup && (
                 <Departmentpopup
+                    key={popupKey}
                     selectedId={selectedId}
-                    onClose={() => setShowDepartmentPopup(false)}
+                    onClose={() => {
+                        setShowDepartmentPopup(false);
+                        setSelectedId(null);
+                    }}
                 />
             )}
 
-            <div className="max-w-7xl mx-auto p-6">
 
+            <div className="max-w-7xl mx-auto p-6">
                 <div className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 rounded-2xl shadow-2xl p-8 mb-6 text-white">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-4">
@@ -127,7 +132,6 @@ const DepartmentList = () => {
                             <Plus size={20} />
                             <span> Add Department</span>
                         </button>
-
                     </div>
                 </div>
                 {/* Department List */}
@@ -161,11 +165,8 @@ const DepartmentList = () => {
                                             >
                                                 Edit
                                             </button>
-
-
-
                                             <button
-                                                onClick={() => handleDeleteClick(dept.department_id_PK)} 
+                                                onClick={() => handleDeleteClick(dept.department_id_PK)}
                                                 className="text-red-600 hover:text-red-900 font-inter"
                                             >
                                                 Delete

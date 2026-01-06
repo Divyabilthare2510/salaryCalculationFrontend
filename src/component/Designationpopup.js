@@ -137,17 +137,18 @@ export default function Designationpopup({ onClose, selectedId }) {
                             className="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-8 data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
                         >
                             <div className='flex-col space-y-4'>
-                                <DialogTitle as="h3" className="mx-auto flex text-base font-inter font-semibold text-gray-900 items-center justify-center">
-                                    {!selectedId && <IoIosAdd className="w-5 h-5" />}
-                                    {selectedId ? "Edit Designation" : "Add Designation"}
+                                <div className="bg-gradient-to-r from-blue-600 to-indigo-800 text-white p-4 flex justify-between items-center rounded-xl">
+                                    <DialogTitle as="h3" className="mx-auto flex text-xl font-inter font-semibold  items-center justify-center">
+                                        {!selectedId && <IoIosAdd className="w-5 h-5" />}
+                                        {selectedId ? "Edit Designation" : "Add Designation"}
 
-                                </DialogTitle>
-
+                                    </DialogTitle>
+                                </div>
                                 <div className="mt-3 text-center sm:mt-5 ">
 
                                     {/* Designation Name */}
                                     <div className='space-y-2'>
-                                        <label htmlFor="designation_name" className="flex text-sm/6 font-medium font-inter text-gray-900">
+                                        <label htmlFor="designation_name" className="flex text-base font-medium font-inter text-gray-900">
                                             Designation<span className="text-red-500">*</span>
                                         </label>
                                         <div className="mt-2">

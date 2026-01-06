@@ -111,9 +111,6 @@ export default function Departmentpopup({ onClose, selectedId }) {
 
     };
 
-
-
-
     return (
         <Dialog open={open} onClose={setOpen} className="relative z-10 " >
             {/* toast for success and error message  */}
@@ -133,16 +130,17 @@ export default function Departmentpopup({ onClose, selectedId }) {
                             className="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all data-[closed]:translate-y-4 data-[closed]:opacity-0 data-[enter]:duration-300 data-[leave]:duration-200 data-[enter]:ease-out data-[leave]:ease-in sm:my-8 sm:w-full sm:max-w-lg sm:p-8 data-[closed]:sm:translate-y-0 data-[closed]:sm:scale-95"
                         >
                             <div className='flex-col space-y-4'>
-                                <DialogTitle as="h3" className="mx-auto flex text-base font-inter font-semibold text-gray-900 items-center justify-center">
-                                    {!selectedId && <IoIosAdd className="w-5 h-5" />}
-                                    {selectedId ? "Edit Department" : "Add Department"}
-                                </DialogTitle>
-
+                                <div className="bg-gradient-to-r from-blue-600 to-indigo-800 text-white p-4 flex justify-between items-center rounded-xl">
+                                    <DialogTitle as="h3" className="mx-auto flex text-xl font-inter font-semibold  items-center justify-center ">
+                                        {!selectedId && <IoIosAdd className="w-5 h-5" />}
+                                        {selectedId ? "Edit Department" : "Add Department"}
+                                    </DialogTitle>
+                                </div>
                                 <div className="mt-3 text-center sm:mt-5 ">
 
                                     {/* Department Name */}
                                     <div className='space-y-2'>
-                                        <label htmlFor="department_name" className="flex text-sm/6 font-medium font-inter text-gray-900">
+                                        <label htmlFor="department_name" className="flex text-base   font-medium font-inter text-gray-900">
                                             Department<span className="text-red-500">*</span>
                                         </label>
                                         <div className="mt-2">
@@ -164,15 +162,11 @@ ${error.department_name ? 'border-red-500 outline-red-500' : 'outline-gray-300 f
                                         </div>
                                     </div>
 
-
-
-
                                 </div>
                             </div>
                             <div className="mt-5 sm:mt-6 sm:grid sm:grid-flow-row-dense sm:grid-cols-2 sm:gap-3 flex flex-row">
                                 <button
                                     type="button"
-                                    // onClick={handleCancelButton}
                                     onClick={() => setOpen(false)}
 
                                     className="text-sm font-inter font-semibold text-black bg-transparent border border-blue-500 px-4 py-2 rounded-md "
@@ -183,7 +177,6 @@ ${error.department_name ? 'border-red-500 outline-red-500' : 'outline-gray-300 f
 
                                 <button
                                     type="submit"
-                                    // onClick={handleSubmit}
 
                                     disabled={loading}
                                     className={`inline-flex justify-center items-center font-inter rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 

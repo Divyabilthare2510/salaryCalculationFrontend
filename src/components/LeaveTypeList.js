@@ -22,6 +22,7 @@ const LeaveTypeList = () => {
     const itemsPerPage = 10;
     const leaveTypeUrl = `/api/leave/leave/type`;
     const [searchTerm, setSearchTerm] = useState("");
+    const [popupKey, setPopupKey] = useState(0);
 
     //  Fetch Department List
     useEffect(() => {
@@ -29,7 +30,7 @@ const LeaveTypeList = () => {
             .then((res) => {
                 if (res.data && Array.isArray(res.data.data)) {
                     setLeaveTypeList(res.data.data);
-                     setFilteredEmployees(res.data.data);
+                    setFilteredEmployees(res.data.data);
                 } else {
                     console.error('Invalid data format');
                 }
@@ -58,7 +59,7 @@ const LeaveTypeList = () => {
         }
     };
 
-        useEffect(() => {
+    useEffect(() => {
         const filtered = leaveTypeList.filter(element =>
             element.name.toLowerCase().includes(searchTerm.toLowerCase())
         );
@@ -74,17 +75,23 @@ const LeaveTypeList = () => {
     // handle Add buton
     const handleButtonClick = () => {
         setSelectedId(null);
+        setPopupKey(prev => prev + 1);
         setShowLeavepopup(true);
     }
-    // Handle Edit button
+
+
     const handleEditClick = (leave_type_id_PK) => {
-        setSelectedId(leave_type_id_PK);
-        setShowLeavepopup(true);
-        console.log("LeaveType id", leave_type_id_PK)
+        setShowLeavepopup(false);
+
+        setTimeout(() => {
+            setSelectedId(leave_type_id_PK);
+            setPopupKey(prev => prev + 1);  // ⭐
+            setShowLeavepopup(true);
+        }, 0);
     };
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-            {/*  Confirmation Popup */}
             <Navbar />
             <ConfirmationPopup
                 open={isPopupVisible}
@@ -97,11 +104,15 @@ const LeaveTypeList = () => {
 
             {showLeavepopup && (
                 <LeaveTypepopup
+                    key={popupKey}
                     selectedId={selectedId}
-                    onClose={() => setShowLeavepopup(false)}
-
+                    onClose={() => {
+                        setShowLeavepopup(false);
+                        setSelectedId(null);
+                    }}
                 />
             )}
+
 
             <div className="max-w-7xl mx-auto p-6">
 
@@ -152,15 +163,14 @@ const LeaveTypeList = () => {
                                         <td className="px-4 py-4 text-left text-sm font-inter">{element.name}</td>
                                         <td className="px-4 py-4 text-sm font-inter">
                                             <button
-                                                // onClick={() => fetchDepartmentData(element.leave_type_id_PK)}
-                                                onClick={() => handleEditClick(element.leave_type_id_PK)} // ✅ Fix: Pass correct ID
+                                                onClick={() => handleEditClick(element.leave_type_id_PK)}
 
                                                 className="text-blue-600 mr-3 hover:text-text-900 font-inter"
                                             >
                                                 Edit
                                             </button>
                                             <button
-                                                onClick={() => handleDeleteClick(element.leave_type_id_PK)} // ✅ Fix: Pass correct ID
+                                                onClick={() => handleDeleteClick(element.leave_type_id_PK)}
                                                 className="text-red-600 hover:text-red-900 font-inter"
                                             >
                                                 Delete
@@ -177,16 +187,16 @@ const LeaveTypeList = () => {
                     </table>
                 </div>
             </div>
-                <div className="max-w-7xl mx-auto">
-                            <div className="w-full bg-white rounded-2xl ">
-                                <Pagination
-                                    totalItems={totalItems}
-                                    itemsPerPage={itemsPerPage}
-                                    currentPage={currentPage}
-                                    onPageChange={setCurrentPage}
-                                />
-                            </div>
-                        </div>
+            <div className="max-w-7xl mx-auto">
+                <div className="w-full bg-white rounded-2xl ">
+                    <Pagination
+                        totalItems={totalItems}
+                        itemsPerPage={itemsPerPage}
+                        currentPage={currentPage}
+                        onPageChange={setCurrentPage}
+                    />
+                </div>
+            </div>
         </div>
     );
 };

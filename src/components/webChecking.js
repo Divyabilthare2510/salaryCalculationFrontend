@@ -314,7 +314,7 @@ export default function AttendanceScreen() {
                                     <Layers size={32} className="text-white" />
                                 </div>
                             )}
-                            {/* Text / Actions */}
+                         
                             <div className="flex flex-col gap-3">
                                 {/* Title for Role 1 & 2 */}
                                 {(role === 1 || role === 2) && (
