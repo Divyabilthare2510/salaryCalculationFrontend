@@ -657,8 +657,16 @@ export default function AttendanceScreen() {
                                             </tbody>
                                         </table>
                                     </div>
+                                    
                                 )}
                             </div>
+                               {activeView === "calendar" && employeeFilter.length > 0 && (
+                                    <CalenderView userId={employeeFilter[0]} />
+                                )}
+
+                                {activeView === "timeline" && employeeFilter.length === 1 && (
+                                    <TimeLineView userId={employeeFilter[0]} />
+                                )}
                         </div>
 
                         {/* PAGINATION */}

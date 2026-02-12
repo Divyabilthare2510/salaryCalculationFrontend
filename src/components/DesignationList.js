@@ -10,8 +10,6 @@ import Designationpopup from "../component/Designationpopup";
 import Navbar from './Navbar';
 import { Monitor, Plus } from 'lucide-react';
 
-
-
 const DesignationList = () => {
     const [DesignationList, setDesignationList] = useState([]);
     const [filteredEmployees, setFilteredEmployees] = useState([]);
@@ -21,7 +19,6 @@ const DesignationList = () => {
     const [searchTerm, setSearchTerm] = useState("");
     const [showDesignationpopup, setShowDesignationpopup] = useState(false);
     const [popupKey, setPopupKey] = useState(0);
-
     const navigate = useNavigate();
 
     //  Pagination States

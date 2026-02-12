@@ -53,6 +53,7 @@ const ManageEmployees = () => {
     const [shiftError, setShiftError] = useState('');
     const [hasShift, setHasShift] = useState(false);
     const [showConfirmModal, setShowConfirmModal] = useState(false);
+    const [showConfirmModalweb, setShowConfirmModalweb] = useState(false);
     const [pendingEmployee, setPendingEmployee] = useState(null);
     const [pendingStatus, setPendingStatus] = useState(null);
     const [showCLPLModal, setShowCLPLModal] = useState(false);
@@ -103,7 +104,7 @@ const ManageEmployees = () => {
                 role: emp.role || 'N/A',
                 rfid_serial_number: emp.rfid_serial_number || '',
                 createdAt: emp.created_at || 'N/A',
-                    web_status: emp.web_status === 0, 
+                web_status: emp.web_status === 0,
 
                 // Keep raw data for edit modal
                 rawData: emp
@@ -353,13 +354,13 @@ const ManageEmployees = () => {
             });
             // Refresh employee list
             fetchEmployees();
-            setShowConfirmModal(false);
+            setShowConfirmModalweb(false);
             setPendingEmployee(null);
             setPendingStatus(null);
-              await fetchEmployees();
+            await fetchEmployees();
         } catch (err) {
             console.error('Error updating employee status:', err);
-            setShowConfirmModal(false);
+            setShowConfirmModalweb(false);
             setPendingEmployee(null);
             setPendingStatus(null);
         }
@@ -560,8 +561,50 @@ const ManageEmployees = () => {
         }
     };
 
+    // const handleDeleteRfid = async () => {
+    //     if (!selectedEmployeeId) return;
+
+    //     const confirmDelete = window.confirm(
+    //         "Are you sure you want to remove this RFID?"
+    //     );
+
+    //     if (!confirmDelete) return;
+
+    //     try {
+    //         setSaving(true);
+
+    //         const token = localStorage.getItem("token");
+
+    //         await axiosInstance.delete(`/api/rfid/${selectedEmployeeId}`, {
+    //             headers: {
+    //                 Authorization: `Bearer ${token}`
+    //             }
+    //         });
+
+    //         // ✅ Clear RFID locally
+    //         setProfileData(prev => ({
+    //             ...prev,
+    //             rfid_serial_number: ""
+    //         }));
+
+    //         alert("RFID removed successfully");
+
+    //     } catch (err) {
+    //         console.error("RFID delete error", err);
+    //         alert(err.response?.data?.message || "Failed to remove RFID");
+    //     } finally {
+    //         setSaving(false);
+    //     }
+    // };
+
+
     const handleDeleteRfid = async () => {
         if (!selectedEmployeeId) return;
+
+        const payload = {
+            rfid_serial_number: profileData.rfid_serial_number,
+            device_id: "5c013b52153c",
+        };
 
         const confirmDelete = window.confirm(
             "Are you sure you want to remove this RFID?"
@@ -574,20 +617,22 @@ const ManageEmployees = () => {
 
             const token = localStorage.getItem("token");
 
-            await axiosInstance.delete(`/api/rfid/${selectedEmployeeId}`, {
-                headers: {
-                    Authorization: `Bearer ${token}`
+            await axiosInstance.post(
+                "/api/rfid/rfidCMD/delete",
+                payload,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
                 }
-            });
+            );
 
-            // ✅ Clear RFID locally
-            setProfileData(prev => ({
+            setProfileData((prev) => ({
                 ...prev,
-                rfid_serial_number: ""
+                rfid_serial_number: "",
             }));
 
             alert("RFID removed successfully");
-
         } catch (err) {
             console.error("RFID delete error", err);
             alert(err.response?.data?.message || "Failed to remove RFID");
@@ -595,6 +640,8 @@ const ManageEmployees = () => {
             setSaving(false);
         }
     };
+
+
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
@@ -764,13 +811,13 @@ const ManageEmployees = () => {
                                                                 e.preventDefault(); // stop auto toggle
                                                                 setPendingEmployee(emp);
                                                                 setPendingStatus(emp.web_status === 1 ? 0 : 1); // correct next status
-                                                                setShowConfirmModal(true);
+                                                                setShowConfirmModalweb(true);
                                                             }}
                                                             className="sr-only peer"
                                                             readOnly
                                                         />
 
-                                  <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                                                        <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
                                                         <span className="ml-2 text-xs font-medium text-gray-600">
                                                             {emp.web_status === 1 ? 'WebStatusActive' : 'WebStatusInactive'}
                                                         </span>
@@ -1212,7 +1259,7 @@ const ManageEmployees = () => {
 
 
             {/* Confirmation Modal - Keep as is */}
-            {showConfirmModal && pendingEmployee && (
+            {showConfirmModalweb && pendingEmployee && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
                     <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full">
                         {/* Modal Header */}
@@ -1240,7 +1287,7 @@ const ManageEmployees = () => {
                         <div className="flex justify-end gap-3 p-6 border-t border-gray-200">
                             <button
                                 onClick={() => {
-                                    setShowConfirmModal(false);
+                                    setShowConfirmModalweb(false);
                                     setPendingEmployee(null);
                                     setPendingStatus(null);
                                 }}

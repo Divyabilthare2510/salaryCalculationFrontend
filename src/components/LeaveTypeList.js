@@ -9,11 +9,11 @@ import Navbar from './Navbar';
 import { CalendarDays, Plus } from 'lucide-react';
 import Pagination from '../component/Pagination';
 
-
 const LeaveTypeList = () => {
     const [leaveTypeList, setLeaveTypeList] = useState([]);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
+
     const [filteredEmployees, setFilteredEmployees] = useState([]);
     const [isPopupVisible, setPopupVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
