@@ -20,7 +20,7 @@ const IdentityCardFormat = ({ userData }) => {
   const getImageUrl = (imagePath) => {
     if (!imagePath) return null;
     if (imagePath.startsWith('http')) return imagePath;
-    return `http://inurum.bharatattend.com${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
+    return `http://attendance.inurum.com${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
   };
 
   const organizationLogo = 'https://firebasestorage.googleapis.com/v0/b/inurum-website-a81c8.appspot.com/o/inurum%20white.png?alt=media&token=47246d23-5023-43df-8edd-7e3ee3e8114c';

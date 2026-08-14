@@ -87,7 +87,7 @@ const Navbar = () => {
                 // Handle image URL - if it's already a full URL, use it; otherwise construct it
                 let imageUrl = img;
                 if (img && !img.startsWith('http')) {
-                    imageUrl = `http://inurum.bharatattend.com${img.startsWith('/') ? '' : '/'}${img}`;
+                    imageUrl = `http://attendance.inurum.com${img.startsWith('/') ? '' : '/'}${img}`;
                 }
 
                 // ✅ cache busting to force refresh
@@ -201,7 +201,7 @@ const Navbar = () => {
                     {/* Logo/Brand */}
                     <div className="flex items-center gap-2">
                         <img 
-                            src='http://inurum.bharatattend.com/uploads/1758720302618-312666426.png'
+                            src='http://attendance.inurum.com/uploads/1758720302618-312666426.png'
                             alt='Inurum Payroll'
                             className='w-32 h-10 sm:w-40 sm:h-13'
                         />

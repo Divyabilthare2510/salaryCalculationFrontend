@@ -170,6 +170,14 @@ const ManageEmployees = () => {
         fetchDesignations();
         fetchDepartments();
         fetchRfidList();
+
+        // Auto-poll RFID list every 5 seconds — no manual refresh needed
+        const rfidPollingInterval = setInterval(() => {
+            fetchRfidList();
+        }, 5000);
+
+        // Cleanup interval on component unmount
+        return () => clearInterval(rfidPollingInterval);
     }, []);
 
 
@@ -561,49 +569,13 @@ const ManageEmployees = () => {
         }
     };
 
-    // const handleDeleteRfid = async () => {
-    //     if (!selectedEmployeeId) return;
-
-    //     const confirmDelete = window.confirm(
-    //         "Are you sure you want to remove this RFID?"
-    //     );
-
-    //     if (!confirmDelete) return;
-
-    //     try {
-    //         setSaving(true);
-
-    //         const token = localStorage.getItem("token");
-
-    //         await axiosInstance.delete(`/api/rfid/${selectedEmployeeId}`, {
-    //             headers: {
-    //                 Authorization: `Bearer ${token}`
-    //             }
-    //         });
-
-    //         // ✅ Clear RFID locally
-    //         setProfileData(prev => ({
-    //             ...prev,
-    //             rfid_serial_number: ""
-    //         }));
-
-    //         alert("RFID removed successfully");
-
-    //     } catch (err) {
-    //         console.error("RFID delete error", err);
-    //         alert(err.response?.data?.message || "Failed to remove RFID");
-    //     } finally {
-    //         setSaving(false);
-    //     }
-    // };
-
 
     const handleDeleteRfid = async () => {
         if (!selectedEmployeeId) return;
 
         const payload = {
             rfid_serial_number: profileData.rfid_serial_number,
-            device_id: "5c013b52153c",
+            device_id: "UP1A.231005.007",
         };
 
         const confirmDelete = window.confirm(

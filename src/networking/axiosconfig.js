@@ -2,7 +2,7 @@ import axios from "axios";
 import { toast } from "react-hot-toast";
 
 //var API_BASE_URL = window.APP_CONFIG?.API_URL;   //server///
-var API_BASE_URL = 'http://inurum.bharatattend.com'
+var API_BASE_URL = 'http://attendance.inurum.com/'
 
 
 const axiosInstance = axios.create({

@@ -4,7 +4,7 @@ import axiosInstance from '../networking/axiosconfig';
 import axios from 'axios';
 import Navbar from './Navbar';
 
-const LOCAL_API_BASE_URL = 'http://inurum.bharatattend.com/api';
+const LOCAL_API_BASE_URL = 'http://attendance.inurum.com/api';
 
 const HolidayManagement = () => {
     const [holidays, setHolidays] = useState([]);

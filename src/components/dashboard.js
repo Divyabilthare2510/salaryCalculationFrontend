@@ -4,7 +4,7 @@ import { Calendar, IndianRupee, Users, TrendingUp, TrendingDown, Calendar as Cal
 import axiosInstance from '../networking/axiosconfig';
 import axios from 'axios';
 
-const LOCAL_API_BASE_URL = 'http://inurum.bharatattend.com/api';
+const LOCAL_API_BASE_URL = 'http://attendance.inurum.com/api';
 
 const extractMonthlySalary = (response) => {
   const payload = response?.data;
