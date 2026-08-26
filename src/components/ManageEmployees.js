@@ -3,6 +3,7 @@ import { User, Mail, Briefcase, Building2, Plus, ArrowLeft, X, Save, Clock, Cale
 import { useNavigate } from 'react-router-dom';
 import axiosInstance from '../networking/axiosconfig';
 import Navbar from './Navbar';
+import ProfileImageUpload from '../component/ProfileImageUpload';
 
 /* ---------------- REUSABLE INPUT ---------------- */
 const InputField = ({ label, value, onChange, disabled }) => (
@@ -1446,6 +1447,23 @@ const ManageEmployees = () => {
                         </div>
 
                         <div className="p-6 max-h-[70vh] overflow-y-auto">
+                            <div className="flex justify-center mb-6">
+                                <div className="relative" style={{ display: 'inline-block' }}>
+                                    <ProfileImageUpload
+                                        userId={selectedEmployeeId}
+                                        token={localStorage.getItem("token")}
+                                        onImageUpdate={() => fetchEmployees()}
+                                    />
+                                    <label
+                                        htmlFor="profile-image-upload"
+                                        className="absolute bottom-0 right-0 bg-blue-600 hover:bg-blue-700 p-2 rounded-full shadow-lg cursor-pointer border-2 border-white transition-colors flex items-center justify-center"
+                                        style={{ transform: 'translate(25%, 25%)', zIndex: 10 }}
+                                        title="Change Image"
+                                    >
+                                        <Edit size={16} className="text-white" />
+                                    </label>
+                                </div>
+                            </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {/* Read-only Fields */}
                                 <InputField label="First Name" value={profileData.first_name} disabled />

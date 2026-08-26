@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 
 
 import './App.css';
@@ -20,7 +20,7 @@ import LeaveType from "./components/LeaveTypeList";
 import Department from "./components/DepartmentList";
 import DesignationList from "./components/DesignationList";
 import GenralSetting from "./components/genralSetting";
-import IdentityCardFormat from "./component/IdentityCardFormat";
+import IdentityCardView from "./component/IdentityCardView";
 
 export default function App() {
   return (
@@ -49,7 +49,7 @@ export default function App() {
             }
           />
 
-               <Route
+          <Route
             path="/master/leave"
             element={
               <ProtectedRoute allowedRoles={[1, 2]}>
@@ -57,7 +57,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-                      <Route
+          <Route
             path="/department"
             element={
               <ProtectedRoute allowedRoles={[1, 2]}>
@@ -66,7 +66,7 @@ export default function App() {
             }
           />
 
-                               <Route
+          <Route
             path="/designation"
             element={
               <ProtectedRoute allowedRoles={[1, 2]}>
@@ -74,7 +74,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-                                <Route
+          <Route
             path="/genralSetting"
             element={
               <ProtectedRoute allowedRoles={[1, 2]}>
@@ -83,7 +83,7 @@ export default function App() {
             }
           />
 
-  <Route
+          <Route
             path="/Web-Checking"
             element={
               <ProtectedRoute allowedRoles={[1, 2, 3]}>
@@ -122,11 +122,11 @@ export default function App() {
           />
 
 
-                  <Route
-            path="/identity-card-format"
+          <Route
+            path="/identity-card-format/:userId"
             element={
               <ProtectedRoute allowedRoles={[1, 2]}>
-                <IdentityCardFormat />
+                <IdentityCardView />
               </ProtectedRoute>
             }
           />
@@ -159,7 +159,7 @@ export default function App() {
             }
           />
 
-          
+
           <Route
             path="/employee/leave/add"
             element={

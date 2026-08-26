@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import axiosInstance from '../networking/axiosconfig';
 
 const IdentityCardFormat = ({ userData }) => {
   if (!userData) return null;
@@ -23,7 +24,7 @@ const IdentityCardFormat = ({ userData }) => {
     return `http://attendance.inurum.com${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
   };
 
-  const organizationLogo = 'https://firebasestorage.googleapis.com/v0/b/inurum-website-a81c8.appspot.com/o/inurum%20white.png?alt=media&token=47246d23-5023-43df-8edd-7e3ee3e8114c';
+  const organizationLogo = 'http://attendance.inurum.com/uploads/1758720302618-312666426.png';
 
   return (
     <div
@@ -35,23 +36,43 @@ const IdentityCardFormat = ({ userData }) => {
         fontFamily: 'Arial, sans-serif',
         boxShadow: '0 8px 24px rgba(0, 0, 0, 0.15)',
         borderRadius: '12px',
+        WebkitPrintColorAdjust: 'exact',
+        printColorAdjust: 'exact'
       }}
     >
+      <style>
+        {`
+          @media print {
+            * {
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+            body {
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+          }
+        `}
+      </style>
       {/* Top Blue Header Section */}
       <div className="relative flex items-center justify-center" style={{
         height: '140px',
-        background: 'linear-gradient(135deg, #2563eb 0%, #1e40af 30%, #3b82f6 60%, #60a5fa 100%)'
+        background: 'linear-gradient(135deg, #2563eb 0%, #1e40af 30%, #3b82f6 60%, #60a5fa 100%)',
+        borderTopLeftRadius: '12px',
+        borderTopRightRadius: '12px'
       }}>
-        {/* Organization Logo - Centered */}
-        <div className="flex items-center justify-center">
-          <img
-            src={organizationLogo}
-            alt="INURUM Logo"
-            className="h-32 w-32 object-contain p-1"
-            onError={(e) => {
-              e.target.style.display = 'none';
-            }}
-          />
+        {/* Organization Name */}
+        <div className="flex flex-col items-center justify-center relative z-10 w-full -mt-12">
+          <div className="flex flex-col items-center leading-none gap-0.5">
+            <span className="text-white font-black text-4xl tracking-widest drop-shadow-sm">INURUM</span>
+            <div className="flex items-center gap-2 w-full mt-1">
+              <div className="h-px flex-grow bg-blue-200 opacity-70"></div>
+              <span className="text-blue-100 font-bold text-[10px] tracking-[0.3em] uppercase drop-shadow-sm">
+                Technologies
+              </span>
+              <div className="h-px flex-grow bg-blue-200 opacity-70"></div>
+            </div>
+          </div>
         </div>
 
         {/* Wave Pattern at Bottom of Blue Section */}
@@ -156,7 +177,7 @@ const IdentityCardFormat = ({ userData }) => {
       </div>
 
       {/* Bottom Wave Pattern */}
-      <div className="absolute bottom-0 left-0 w-full" style={{ height: '60px' }}>
+      <div className="absolute bottom-0 left-0 w-full" style={{ height: '60px', borderBottomLeftRadius: '12px', borderBottomRightRadius: '12px', overflow: 'hidden' }}>
         <svg
           className="w-full h-full"
           viewBox="0 0 340 30"
