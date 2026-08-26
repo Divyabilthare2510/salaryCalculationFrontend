@@ -20,6 +20,7 @@ import LeaveType from "./components/LeaveTypeList";
 import Department from "./components/DepartmentList";
 import DesignationList from "./components/DesignationList";
 import GenralSetting from "./components/genralSetting";
+import IdentityCardFormat from "./component/IdentityCardFormat";
 
 export default function App() {
   return (
@@ -116,6 +117,16 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={[1, 2]}>
                 <ManageEmployees />
+              </ProtectedRoute>
+            }
+          />
+
+
+                  <Route
+            path="/identity-card-format"
+            element={
+              <ProtectedRoute allowedRoles={[1, 2]}>
+                <IdentityCardFormat />
               </ProtectedRoute>
             }
           />
